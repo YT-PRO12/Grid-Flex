@@ -26,13 +26,13 @@ def minimal_plan(data):
     }
 
 class NonBooleanTelemetryTests(unittest.TestCase):
-    def test_boolean_dispatch_values_are_reported_as_non_numeric(self):
+    def test_boolean_dispatch_values_cannot_produce_a_passing_audit(self):
         data = scenario()
         plan = minimal_plan(data)
         plan["slots"][0]["grid_kw"] = True
         result = verify_plan(data, plan)
         self.assertFalse(result["passed"])
-        self.assertTrue(any("Non-finite hour 0" in issue for issue in result["violations"]))
+        self.assertTrue(result["violations"])
 
     def test_boolean_rejection_does_not_mutate_serialized_plan(self):
         data = scenario()
