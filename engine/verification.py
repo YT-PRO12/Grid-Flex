@@ -36,7 +36,7 @@ def _verify_plan_unchecked(data, plan):
     max_soc=0.
     for t,s in enumerate(plan.get('slots',[])[:h]):
         vals=[s.get(k,0) for k in ('grid_kw','solar_used_kw','charge_kw','discharge_kw','base_kw','flexible_kw','noncritical_shed_kw')]
-        check(all(isinstance(v,(int,float)) and isfinite(v) for v in vals),f'Non-finite hour {t}')
+        check(all(not isinstance(v, bool) and isinstance(v, (int, float)) and isfinite(v) for v in vals),f'Non-finite hour {t}')
         grid,solar,charge,discharge,base,flexible,shed=vals
         check(abs(base-data['base_kw'][t])<=TOL,f'Fixed load telemetry mismatch at {data["hours"][t]}')
         check(abs(s.get('grid_limit_kw',-1)-data['grid_limit_kw'][t])<=TOL,f'Grid-limit telemetry mismatch at {data["hours"][t]}')
